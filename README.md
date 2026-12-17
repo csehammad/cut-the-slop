@@ -1,201 +1,208 @@
 # Cut the Slop
 
-**Cut the Slop** is a portable Agent Skill for writing and rewriting prose that avoids recurring LLM writing habits while preserving meaning, evidence, terminology, and voice.
+Cut the Slop is a portable Agent Skill for writing and rewriting prose that avoids recurring LLM writing habits while preserving meaning, evidence, terminology, and voice.
 
-It works with **ChatGPT, Claude Code, Cursor**, and other agents that support `SKILL.md`-based skills.
+![One-minute animation: generated text with its formulaic habits marked, the six rule families going into the prompt, and the rewritten result](cut-the-slop.gif)
 
-The Skill can clean up an existing draft or guide a new one from the start.
+It works with ChatGPT, Claude, Claude Code, Cursor, and other agents that support `SKILL.md`-based skills. It can clean up an existing draft or guide a new one from the start.
 
 ## Install
 
+Each [release](../../releases/latest) carries two packaged files.
+
+| File | What it is |
+| --- | --- |
+| `skill.zip` | The skill folder as a ZIP archive. ChatGPT and Claude accept it as an upload. |
+| `cut-the-slop.skill` | The same archive under the `.skill` extension that Anthropic's skill packaging script writes. |
+
+Both unpack to one `cut-the-slop/` folder with `SKILL.md` inside. Claude Code and Cursor read that folder from disk, so you can unzip either file or clone the repository. Neither file is a Claude Code plugin, and no `/plugin` step is involved.
+
+After installing, ordinary requests are enough. See [Example prompts](#example-prompts).
+
 ### ChatGPT
 
-Download **`skill.zip`** from the latest GitHub Release.
+1. Download `skill.zip` from the latest release.
+2. In the ChatGPT sidebar, select **Plugins**.
+3. Open the **Skills** tab.
+4. Select **Add**, then **Upload from your computer**.
+5. Choose `skill.zip`.
 
-In ChatGPT:
+ChatGPT scans uploaded Skills before making them available. Skill availability and upload permissions depend on the user's ChatGPT account and workspace settings.
 
-1. Open **Plugins** from the sidebar.
-2. Open **Skills**.
-3. Select **Create**.
-4. Choose **Upload from your computer**.
-5. Upload `skill.zip`.
+### Claude
 
-ChatGPT scans uploaded Skills before making them available.
+The Claude web and desktop apps take the same ZIP.
 
-Once installed, use it through normal requests:
+1. Download `skill.zip` from the latest release.
+2. Select **Plugins** in the sidebar, or open `claude.ai/plugins`.
+3. Select **Add**, then **Upload plugin**.
+4. Choose `skill.zip`.
+
+If your sidebar still shows **Customize**, go to **Customize > Skills**, select **+**, then **Create skill**, then **Upload a skill**.
+
+Skills need code execution. Individual plans turn it on under **Settings > Capabilities**. On Team and Enterprise plans an owner controls that setting and can also turn off skill uploads.
+
+Claude loads the Skill when a request matches its description. You can also name it in the request:
 
 ```text
-Rewrite this so it sounds natural without changing the meaning.
+Use Cut the Slop to rewrite this section without changing the meaning.
 ```
-
-```text
-Remove the formulaic AI-writing patterns from this section.
-```
-
-```text
-Keep my technical meaning and voice, but clean up the generated-sounding structure.
-```
-
-Skill availability and upload permissions depend on the user's ChatGPT account and workspace settings.
 
 ### Claude Code
 
-Install globally:
+Claude Code reads skills from `~/.claude/skills/` for every project and from `.claude/skills/` inside one project.
+
+Install from a release file:
+
+```bash
+mkdir -p ~/.claude/skills
+unzip cut-the-slop.skill -d ~/.claude/skills/
+```
+
+Or clone the repository:
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/cut-the-slop.git ~/.claude/skills/cut-the-slop
 ```
 
-Or install it for one project:
-
-```bash
-git clone https://github.com/YOUR_USERNAME/cut-the-slop.git .claude/skills/cut-the-slop
-```
+Both leave the Skill at `~/.claude/skills/cut-the-slop/SKILL.md`. To install it for one project, use `.claude/skills/` in place of `~/.claude/skills/`. If the Skill does not appear in a session that is already running, run `/reload-skills`.
 
 Claude Code can load the Skill when it is relevant, or you can invoke it directly:
-
-```text
-/cut-the-slop
-```
-
-For example:
 
 ```text
 /cut-the-slop rewrite this section without changing the technical meaning
 ```
 
+If you already added the Skill to your Claude account, Claude Code 2.1.273 or later syncs it when you are signed in with that account, and `/skills` lists it under `claude.ai sync`. In that case you can skip the manual install.
+
 ### Cursor
 
-Install globally:
+Install from a release file:
+
+```bash
+mkdir -p ~/.cursor/skills
+unzip cut-the-slop.skill -d ~/.cursor/skills/
+```
+
+Or clone the repository:
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/cut-the-slop.git ~/.cursor/skills/cut-the-slop
 ```
 
-Or install it for one project:
+To install it for one project, use `.cursor/skills/` in place of `~/.cursor/skills/`.
 
-```bash
-git clone https://github.com/YOUR_USERNAME/cut-the-slop.git .cursor/skills/cut-the-slop
-```
-
-Cursor can select the Skill automatically when the request matches its description.
-
-You can also invoke it directly:
-
-```text
-/cut-the-slop
-```
-
-or attach it as context with:
-
-```text
-@cut-the-slop
-```
+Cursor can select the Skill automatically when the request matches its description. You can also invoke it with `/cut-the-slop`, or attach it as context with `@cut-the-slop`.
 
 ### Use one install with Claude Code and Cursor
 
-Cursor can also discover compatible Skills stored in Claude Code's skill directories.
-
-If you use both tools, installing Cut the Slop here:
-
-```bash
-~/.claude/skills/cut-the-slop
-```
-
-can make the same Skill available to both Claude Code and Cursor.
+Cursor can also discover compatible Skills stored in Claude Code's skill directories. If you use both tools, installing Cut the Slop at `~/.claude/skills/cut-the-slop` can make the same Skill available to both.
 
 ## What it does
 
-Cut the Slop reviews writing at the sentence, paragraph, section, and document level.
+Cut the Slop reviews writing at the sentence, paragraph, section, and document level. Its taxonomy contains 50 pattern rules in six families.
 
-The current taxonomy contains **49 pattern rules** covering recurring structural and stylistic problems found in generated prose.
+| Family | Rules | Covers |
+| --- | --- | --- |
+| Contrast, symmetry, and artificial structure | `SL-001` to `SL-009` | Opposition, balance, and counts that the content does not call for |
+| Progression and repetition | `SL-010` to `SL-018` | Sentences, paragraphs, and sections that repeat an idea or a shape |
+| Inflation and abstraction | `SL-019` to `SL-027` | Announced importance, raised stakes, and abstract nouns in place of concrete claims |
+| Evidence, attribution, and scope | `SL-028` to `SL-032` | Unnamed sources, invented experience, absolutes, and numbers nobody supplied |
+| Openings, transitions, and endings | `SL-033` to `SL-039` | Stock ways of starting a piece, moving between ideas, and finishing |
+| Vocabulary, formatting, and surface habits | `SL-040` to `SL-050` | Word choice, punctuation, formatting, and tone used for effect |
 
-Examples include:
+<details>
+<summary>All 50 rules, with examples</summary>
 
-- manufactured contrasts (`not X, but Y`, `X isn't the problem. Y is.`)
-- negative parallelism (`not faster, not cheaper, just better`)
-- mirrored syntax (`X changes the model. Y changes the system.`)
-- tidy binaries (`either control the model or accept the risk`)
-- reflexive triads and tetrads (`fast, flexible, and reliable`)
-- artificial counting (`there are three reasons` when the material was not naturally divided into three)
-- fake structural precision (`the problem has exactly four layers`)
-- false ranges (`from small startups to global enterprises`)
-- over-clean taxonomies that force messy material into neat categories
-- semantic restatement (`X happens. This means X is happening.`)
-- headings immediately repeated by the first sentence (`## Context changes` followed by `Context changes during a run.`)
-- redundant qualification loops (`this does not necessarily mean...` repeated several ways)
-- thematic keyword saturation (repeating `boundary`, `trust`, or `control` long after the term has done its job)
-- synonym rotation (`control`, `safeguard`, `guardrail`, `enforcement mechanism` for the same thing)
-- repeated sentence cadence (`The model adapts. The system responds. The loop continues.`)
-- repeated paragraph architecture (every paragraph following `claim → explanation → takeaway`)
-- repeated section architecture (each section having the same opening, length, and closing shape)
-- brand-message overfitting (restating the same product promise throughout the page)
-- significance inflation (`this represents a fundamental shift`)
-- empty importance markers (`this matters`, `why this matters`, `what matters here is`)
-- add-on analysis (`this highlights the broader importance of...`)
-- reader-value instruction (`what is crucial to understand is...`)
-- totalizing statements (`everything depends on this`)
-- pseudo-profound compression (`persistence is power until persistence becomes the problem`)
-- micro-manifesto language (`the future belongs to systems that...`)
-- inflated stakes (`this could redefine the future of AI`)
-- abstract noun stacks (`alignment, optimization, execution, governance`)
-- unnecessary concept labels (`contextual persistence drift`)
-- unnamed authorities (`experts agree`, `researchers have long warned`)
-- vague evidence claims (`research shows`, `studies suggest`) without an identified basis
-- invented first-person experience (`we've seen this repeatedly in production`) when the source never established it
-- manufactured personal reflection (`this stayed with me`, `I kept coming back to this`, `what struck me was`) when the writer never supplied that reaction
-- unsupported absolutes (`agents will always find another route`)
-- fake numerical precision (`even a 1% failure rate becomes catastrophic`) when no number was supplied
-- generic openings (`in today's rapidly evolving AI landscape...`)
-- mechanical signposting (`with that in mind`, `turning now to`, `this brings us to`)
-- rhetorical questions immediately answered by the writer (`Why does this happen? The answer is context.`)
-- reflective framing (`it is worth taking a moment to consider...`)
-- generic conclusions (`ultimately, understanding this is essential`)
-- quotable or mic-drop endings (`that is the real risk`, `and that changes everything`)
-- chat residue in finished prose (`sure`, `absolutely`, `here's a polished version`)
-- model-favored vocabulary clusters (`crucial`, `nuanced`, `robust`, `landscape`, `underscore`)
-- inflated substitutes for simple verbs (`utilize` instead of `use`, `serves to demonstrate` instead of `shows`)
-- em-dash dependence (`the state changed—and that changed everything`)
-- unnecessary formatting (constant bolding, decorative headings, excessive lists)
-- fake casualness (`Yep, totally`, `super quick`, `here's the thing`)
-- staged candor and forced familiarity (`And honestly?`, `Maybe it's just me`, `I don't know who needs to hear this`)
-- manufactured contrarianism (`Nobody wants to admit this.`, `Here's the uncomfortable truth.`)
-- artificial suspense and delayed disclosure (`Here's where it gets interesting.`, `But there's a catch.`)
-- performative agreement and empty engagement (`This resonates deeply.`, `Couldn't agree more.`)
-- manufactured understatement (`quietly reshaping`, `under the radar`, `almost nobody noticed`)
-- pattern substitution (removing a triad and replacing it with `not X but Y`, or removing formal filler and replacing it with forced slang)
+Contrast, symmetry, and artificial structure
 
-These are diagnostic patterns, not banned constructions.
+- `SL-001` Manufactured contrast (`not X, but Y`, `X isn't the problem. Y is.`)
+- `SL-002` Negative parallelism (`not faster, not cheaper, just better`)
+- `SL-003` Mirrored syntax (`X changes the model. Y changes the system.`)
+- `SL-004` Tidy binary (`either control the model or accept the risk`)
+- `SL-005` Reflexive triad or tetrad (`fast, flexible, and reliable`)
+- `SL-006` Artificial counting (`there are three reasons` when the material was not naturally divided into three)
+- `SL-007` Fake structural precision (`the problem has exactly four layers`)
+- `SL-008` False range (`from small startups to global enterprises`)
+- `SL-009` Over-clean taxonomy (messy material forced into neat categories)
 
-A real three-item list is fine when there are actually three items. Technical writing may need repeated terminology because changing the term would reduce precision. A genuine technical distinction may require contrast.
+Progression and repetition
 
-The Skill asks whether the construction is helping the reader understand the material or merely giving ordinary prose a polished shape.
+- `SL-010` Semantic restatement (`X happens. This means X is happening.`)
+- `SL-011` Restated heading (`## Context changes` followed by `Context changes during a run.`)
+- `SL-012` Redundant qualification (`this does not necessarily mean...` repeated several ways)
+- `SL-013` Thematic keyword saturation (repeating `boundary`, `trust`, or `control` long after the term has done its job)
+- `SL-014` Synonym rotation (`control`, `safeguard`, `guardrail`, `enforcement mechanism` for the same thing)
+- `SL-015` Repeated cadence (`The model adapts. The system responds. The loop continues.`)
+- `SL-016` Repeated paragraph architecture (every paragraph following `claim → explanation → takeaway`)
+- `SL-017` Section-level symmetry (each section having the same opening, length, and closing shape)
+- `SL-018` Brand-message overfitting (restating the same product promise throughout the page)
+
+Inflation and abstraction
+
+- `SL-019` Significance inflation (`this represents a fundamental shift`)
+- `SL-020` Add-on analysis (`this highlights the broader importance of...`)
+- `SL-021` Reader-value instruction (`what is crucial to understand is...`, and empty importance markers such as `this matters`, `why this matters`, `what matters here is`)
+- `SL-022` Totalizing statement (`everything depends on this`)
+- `SL-023` Pseudo-profound compression (`persistence is power until persistence becomes the problem`)
+- `SL-024` Micro-manifesto language (`the future belongs to systems that...`)
+- `SL-025` Inflated stakes (`this could redefine the future of AI`)
+- `SL-026` Abstract noun stack (`alignment, optimization, execution, governance`)
+- `SL-027` Concept labeling (`contextual persistence drift`)
+
+Evidence, attribution, and scope
+
+- `SL-028` Unnamed authority (`experts agree`, `researchers have long warned`)
+- `SL-029` Vague evidentiary coverage (`research shows`, `studies suggest`, without an identified basis)
+- `SL-030` Invented first-person experience (`we've seen this repeatedly in production` when the source never established it, and reactions the writer never supplied, such as `this stayed with me`, `I kept coming back to this`, `what struck me was`)
+- `SL-031` Unsupported absolute (`agents will always find another route`)
+- `SL-032` Fake precision (`even a 1% failure rate becomes catastrophic` when no number was supplied)
+
+Openings, transitions, and endings
+
+- `SL-033` Generic opener (`in today's rapidly evolving AI landscape...`)
+- `SL-034` Mechanical signposting (`with that in mind`, `turning now to`, `this brings us to`)
+- `SL-035` Rhetorical question with immediate answer (`Why does this happen? The answer is context.`)
+- `SL-036` Reflective framing (`it is worth taking a moment to consider...`)
+- `SL-037` Generic conclusion (`ultimately, understanding this is essential`)
+- `SL-038` Quotable or mic-drop ending (`that is the real risk`, `and that changes everything`)
+- `SL-039` Chat residue (`sure`, `absolutely`, `here's a polished version`)
+
+Vocabulary, formatting, and surface habits
+
+- `SL-040` Model-favored vocabulary cluster (`crucial`, `nuanced`, `robust`, `landscape`, `underscore`)
+- `SL-041` Inflated substitute for a simple verb (`utilize` instead of `use`, `serves to demonstrate` instead of `shows`)
+- `SL-042` Em-dash dependence (`the state changed—and that changed everything`)
+- `SL-043` Unnecessary formatting (constant bolding, decorative headings, excessive lists)
+- `SL-044` Fake casualness (`Yep, totally`, `super quick`, `here's the thing`, and staged candor such as `And honestly?`, `Maybe it's just me`, `I don't know who needs to hear this`)
+- `SL-045` Pattern substitution (removing a triad and replacing it with `not X but Y`, or removing formal filler and replacing it with forced slang)
+- `SL-046` Manufactured contrarianism (`Nobody wants to admit this.`, `Here's the uncomfortable truth.`)
+- `SL-047` Artificial suspense and delayed disclosure (`Here's where it gets interesting.`, `But there's a catch.`)
+- `SL-048` Performative agreement and empty engagement (`This resonates deeply.`, `Couldn't agree more.`)
+- `SL-049` Manufactured understatement (`quietly reshaping`, `under the radar`, `almost nobody noticed`)
+- `SL-050` Self-grading language (`the honest answer is`, `a better way to think about this is`)
+
+</details>
+
+Every rule is a diagnostic test with stated exceptions, and none of them bans a construction outright. A real three-item list is fine when there are actually three items. Technical writing may need repeated terminology because changing the term would reduce precision, and a genuine technical distinction may require contrast. The Skill asks whether the construction is helping the reader understand the material or merely giving ordinary prose a polished shape.
+
+Rules have stable IDs so the same taxonomy can later be used by editors, linters, evaluations, and other tooling.
 
 ## The main idea
 
-Many writing prompts focus on vocabulary.
-
-They ban words such as `delve`, `crucial`, or `landscape`, remove em dashes, and tell the model to use simpler language.
-
-Those edits can help, but much of the generated feel comes from structure.
+Many writing prompts focus on vocabulary. They ban words such as `delve`, `crucial`, or `landscape`, remove em dashes, and tell the model to use simpler language. Those edits can help, but much of the generated feel comes from structure, and Cut the Slop looks for the structure that produced the problem.
 
 Consider:
 
 > The tools did not change. The task may not have changed either. The state the model was generating from did.
 
-Replacing individual words leaves the three-part construction intact.
-
-A better edit changes how the information is organized:
+Replacing individual words leaves the three-part construction intact. A better edit changes how the information is organized:
 
 > The model was generating from a different state while using the same tools, possibly on the same task.
 
-Cut the Slop looks for the structure that produced the problem.
-
 ## Pattern substitution
 
-A rewrite can remove one obvious pattern and still fail.
-
-For example:
+A rewrite can remove one obvious pattern and still fail. For example:
 
 > The tools did not change. The task may not have changed either. The state did.
 
@@ -203,25 +210,17 @@ A superficial rewrite might become:
 
 > It was not the tools or the task that changed, but the state.
 
-The triad disappeared, but a manufactured `not X but Y` contrast replaced it.
-
-Cut the Slop checks the rewrite again after editing so one formulaic construction is not simply exchanged for another.
+The triad disappeared, but a manufactured `not X but Y` contrast replaced it. Cut the Slop checks the rewrite again after editing so one formulaic construction is not exchanged for another.
 
 ## Information should move
 
-A common generated-writing problem is repetition disguised as explanation.
-
-For example:
+A common generated-writing problem is repetition disguised as explanation. For example:
 
 > The model operates from the current context. This means its behavior depends on the context it currently has.
 
-The second sentence adds almost nothing.
-
-A stronger continuation gives the reader something new:
+The second sentence adds almost nothing. A stronger continuation gives the reader something new:
 
 > A failed tool call changes that context, so the next generation can differ even when the original task stays the same.
-
-Each sentence should have a reason to exist.
 
 Deletion is allowed. A sentence that contributes nothing does not need a replacement.
 
@@ -242,9 +241,7 @@ Rewrites preserve:
 
 It does not invent quotations, statistics, personal experiences, supporting evidence, examples, or authorities.
 
-If the source says something *may* happen, the rewrite should not quietly change it to something that *will* happen.
-
-If the source says something *contributed to* an outcome, the rewrite should not turn that into *caused*.
+If the source says something *may* happen, the rewrite should not say it *will*, and a source that says something *contributed to* an outcome should not come back saying it *caused* that outcome.
 
 ## Voice preservation
 
@@ -263,17 +260,11 @@ When human writing samples are available, Cut the Slop can use them to infer hab
 - humor
 - formality
 
-The Skill looks for recurring habits across the sample instead of copying distinctive phrases or exaggerating quirks.
-
-An occasional fragment, repeated word, unusual sentence, or uneven paragraph may belong to the writer's voice.
-
-The goal is not perfectly regular prose.
+The Skill looks for habits that recur across the sample. It does not copy distinctive phrases or exaggerate quirks. An occasional fragment, repeated word, unusual sentence, or uneven paragraph may belong to the writer's voice, so perfectly regular prose is not the goal.
 
 ## Genre matters
 
-Different writing needs different editing decisions.
-
-Cut the Slop includes guidance for:
+Different writing needs different editing decisions. Cut the Slop includes guidance for:
 
 - email
 - chat and direct messages
@@ -286,21 +277,13 @@ Cut the Slop includes guidance for:
 - social posts and comments
 - executive writing
 
-Documentation may need exact terminology repeated several times.
+Documentation may need exact terminology repeated several times, and a direct message may naturally contain fragments. An article can spend more time developing an argument. Product copy needs to avoid repeating the same positioning statement across every section.
 
-A direct message may naturally contain fragments.
-
-An article can spend more time developing an argument.
-
-Product copy needs to avoid repeating the same positioning statement across every section.
-
-The genre changes the judgment. The underlying fidelity rules stay in place.
+Genre changes these judgments while the underlying fidelity rules stay in place.
 
 ## Long-form auditing
 
-Some problems only become visible after reading several sections together.
-
-For longer work, Cut the Slop can audit:
+Some problems only become visible after reading several sections together. For longer work, Cut the Slop can audit:
 
 - distant repetition
 - recurring examples
@@ -321,17 +304,11 @@ This prevents a document from having individually acceptable paragraphs that all
 
 ## It is not an AI detector
 
-Cut the Slop does not produce an **AI score**.
+Cut the Slop does not produce an AI score, and it does not claim that prose style can prove whether a human or a model wrote a passage. Human writers use many of the patterns in this library, and models can produce excellent prose without them.
 
-It does not claim that prose style can prove whether a human or a model wrote a passage.
+The rules are editorial. They help identify repetition, weak progression, manufactured rhetoric, unsupported claims, and structures that make writing less natural or less precise.
 
-Human writers use many of the patterns in this library. Models can also produce excellent prose without them.
-
-The rules are editorial.
-
-They help identify repetition, weak progression, manufactured rhetoric, unsupported claims, and structures that make writing less natural or less precise.
-
-## Example
+## Examples
 
 Before:
 
@@ -343,8 +320,6 @@ After:
 
 The edit removes a conspicuous three-item construction and lets the actual safety claim carry the paragraph.
 
-## Another example
-
 Before:
 
 > This matters. The final action is not the whole story. What is crucial to understand is that the surrounding context determines how the model behaves.
@@ -355,13 +330,11 @@ After:
 
 The rewrite removes the importance markers and states the useful point directly.
 
-## Full sample
+### Full sample
 
 The examples above are single paragraphs. `Samples/` applies the same kind of rewrite to a complete essay about technology in education.
 
-`Samples/before-cuttheslop.md` is the generated draft.
-
-`Samples/after-cuttheslop.md` keeps the subject and the concrete claims. The generic opening, inflated significance, manufactured contrasts, and restated conclusion are gone.
+`Samples/before-cuttheslop.md` is the generated draft. `Samples/after-cuttheslop.md` keeps the subject and the concrete claims. The generic opening, inflated significance, manufactured contrasts, and restated conclusion are gone.
 
 ## Project structure
 
@@ -370,6 +343,7 @@ cut-the-slop/
 ├── SKILL.md
 ├── README.md
 ├── LICENSE
+├── cut-the-slop.gif
 ├── agents/
 │   └── openai.yaml
 ├── references/
@@ -382,53 +356,20 @@ cut-the-slop/
     └── after-cuttheslop.md
 ```
 
-### `SKILL.md`
-
-The control plane.
-
-It defines the workflow, source-fidelity rules, reference-loading order, rewrite behavior, and output requirements.
-
-### `references/patterns.md`
-
-The canonical pattern library.
-
-It contains the stable `SL-###` rule IDs, detection guidance, decision tests, exceptions, and short examples.
-
-The Skill consults this file on every writing task.
-
-### `references/genres.md`
-
-Contains genre-specific editorial guidance and voice-matching rules.
-
-### `references/examples.md`
-
-Contains harder before-and-after cases for situations where several patterns interact or the first rewrite still feels formulaic.
-
-### `references/audit.md`
-
-Contains the long-form audit used for substantial documents.
-
-### `agents/openai.yaml`
-
-Contains metadata used by OpenAI products.
-
-The core portable Skill remains `SKILL.md` plus its supporting reference files, so Claude Code, Cursor, and other compatible agents do not need to interpret the OpenAI-specific metadata.
-
-### `Samples/`
-
-A full before-and-after essay.
-
-`before-cuttheslop.md` is the generated draft. `after-cuttheslop.md` is the rewrite. These files are examples for readers. The Skill does not load them.
+| Path | Role |
+| --- | --- |
+| `SKILL.md` | The control file. It defines the workflow, source-fidelity rules, reference-loading order, rewrite behavior, and output requirements. |
+| `references/patterns.md` | The canonical pattern library, with the stable `SL-###` rule IDs, detection guidance, decision tests, exceptions, and short examples. The Skill consults this file on every writing task. |
+| `references/genres.md` | Genre-specific editorial guidance and voice-matching rules. |
+| `references/examples.md` | Harder before-and-after cases for situations where several patterns interact or the first rewrite still feels formulaic. |
+| `references/audit.md` | The long-form audit used for substantial documents. |
+| `agents/openai.yaml` | Metadata used by OpenAI products. Claude Code, Cursor, and other compatible agents do not need to interpret it, because the portable Skill is `SKILL.md` plus its reference files. |
+| `Samples/` | A full before-and-after essay for readers. The Skill does not load it. |
+| `cut-the-slop.gif` | The animation at the top of this page. The Skill does not load it. |
 
 ## How loading works
 
-The Skill uses progressive loading.
-
-`SKILL.md` stays relatively compact and acts as the control plane.
-
-`references/patterns.md` contains the detailed pattern system and is required for writing tasks.
-
-Other references are loaded when the task needs them:
+The Skill uses progressive loading. `SKILL.md` stays relatively compact and acts as the control file. `references/patterns.md` contains the detailed pattern system and is required for writing tasks. Other references are loaded when the task needs them:
 
 ```text
 SKILL.md
@@ -442,33 +383,7 @@ SKILL.md
     └── audit.md      ← substantial or multi-section documents
 ```
 
-This keeps the Skill from putting its entire rule library into context when only part of it is needed.
-
-## Pattern IDs
-
-Rules have stable IDs so the same taxonomy can later be used by editors, linters, evaluations, and other tooling.
-
-Examples:
-
-```text
-SL-001  Manufactured contrast
-SL-005  Reflexive triad/tetrad
-SL-010  Semantic restatement
-SL-017  Section-level symmetry
-SL-021  Reader-value instruction
-SL-026  Abstract noun stack
-SL-030  Invented first-person experience
-SL-031  Unsupported absolute
-SL-035  Rhetorical question + immediate answer
-SL-036  Reflective framing
-SL-038  Quotable/mic-drop ending
-SL-042  Em-dash dependence
-SL-045  Pattern substitution
-SL-046  Manufactured contrarianism
-SL-047  Artificial suspense and delayed disclosure
-SL-048  Performative agreement and empty engagement
-SL-049  Manufactured understatement
-```
+This keeps the three optional references out of context until a task needs them.
 
 ## Example prompts
 
@@ -484,6 +399,10 @@ Remove the formulaic AI-writing patterns from this section.
 
 ```text
 Keep the technical content intact, but fix the generated-sounding structure.
+```
+
+```text
+Keep my technical meaning and voice, but clean up the generated-sounding structure.
 ```
 
 Match a supplied voice:
@@ -514,45 +433,31 @@ By default, the Skill should return the finished writing rather than narrating i
 
 ## Design principles
 
-### Preserve the claim
-
-A cleaner sentence is worse if it changes the evidence.
-
-### Fix the underlying structure
-
-Changing a suspicious word rarely helps when the sentence architecture is the actual problem.
-
-### Do not manufacture humanity
-
-Random slang, fragments, typos, contractions, or awkward punctuation do not make writing more human.
-
-### Keep legitimate repetition
-
-Technical terms, commands, product names, legal language, and precision-sensitive wording should remain stable when consistency helps the reader.
-
-### Let paragraph shapes vary naturally
-
-Do not make every paragraph the same length or force each one through the same claim-explanation-takeaway structure.
-
-### Stop when the writing works
-
-Repeated editing can strip out useful voice and specificity.
+| Principle | Reason |
+| --- | --- |
+| Preserve the claim | A cleaner sentence is worse if it changes the evidence. |
+| Fix the underlying structure | Changing a suspicious word rarely helps when the sentence architecture is the actual problem. |
+| Do not manufacture humanity | Random slang, fragments, typos, contractions, or awkward punctuation do not make writing more human. |
+| Keep legitimate repetition | Technical terms, commands, product names, legal language, and precision-sensitive wording should remain stable when consistency helps the reader. |
+| Let paragraph shapes vary naturally | Do not make every paragraph the same length or force each one through the same claim-explanation-takeaway structure. |
+| Stop when the writing works | Repeated editing can strip out useful voice and specificity. |
 
 ## Distribution
 
-The GitHub repository contains the editable source.
+The GitHub repository contains the editable source, and each GitHub Release carries the two packaged files described under [Install](#install). ChatGPT and Claude users upload `skill.zip`. Claude Code and Cursor users unzip either file or clone the repository into a skills directory. This keeps one canonical rule set across platforms.
 
-For **ChatGPT**, publish the packaged `skill.zip` as a GitHub Release asset.
+To build the release files, run this from the folder that contains `cut-the-slop/`:
 
-For **Claude Code** and **Cursor**, users can clone or copy the repository directly into their supported Skill directory.
+```bash
+zip -r skill.zip cut-the-slop/ -x 'cut-the-slop/.git/*' 'cut-the-slop/*.gif' '*.DS_Store'
+cp skill.zip cut-the-slop.skill
+```
 
-This keeps one canonical rule set across platforms.
+The archive must have `cut-the-slop/` as its top level. Claude looks for `cut-the-slop/SKILL.md` inside the ZIP and does not recognize a `SKILL.md` at the archive root. The command leaves out the Git history and the animation, which the Skill does not use, so the upload stays small.
 
 ## Planned tooling
 
-The stable rule IDs also make it possible to build tooling around the same taxonomy.
-
-Potential additions include:
+Because the rule IDs are stable, tooling can be built around the same taxonomy. Potential additions include:
 
 - a local prose linter
 - editor diagnostics tied to `SL-###` rules
@@ -584,6 +489,4 @@ Examples should preserve the original meaning and should not make the preferred 
 
 ## License
 
-Apache License 2.0.
-
-See `LICENSE` for the complete license text.
+MIT License. See `LICENSE` for the complete license text.
