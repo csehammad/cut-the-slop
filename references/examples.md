@@ -464,15 +464,39 @@ Delete it and state what it means.
 
 Avoid:
 
-> That idea stayed with me.
+> The part that stuck with me was how a failed tool call changes what the model sees next.
 
 Prefer:
 
-> The important part is that the restriction was still being interpreted by the model on each call.
+> A failed tool call changes what the model sees next.
 
-Better still, state the specific consequence when one is available instead of announcing a reaction to it.
+Preserve when genuinely supplied:
 
-If the writer genuinely supplied the personal reaction, preserve it.
+> That error message stuck with me. I recognized it six months later when the same job failed again.
+
+State the observation or consequence directly when the reaction was invented. Keep the reaction when the writer actually had it and wants that voice.
+
+### Example: performative agreement and empty engagement
+
+Avoid:
+
+> This resonates deeply. Couldn't agree more. So true.
+
+Prefer:
+
+> The same retry pattern showed up after permission errors, not only after ordinary command failures.
+
+A LinkedIn-style comment that only paraphrases the post is empty engagement:
+
+Avoid:
+
+> Great point. Context really does shape what the model does next.
+
+Prefer either a concrete addition:
+
+> In our traces, a denied `rm` still came back as a normal tool error, so the next turn treated it like any other failed step.
+
+or no comment at all when there is nothing useful to add.
 
 ### Example: generic conclusion
 

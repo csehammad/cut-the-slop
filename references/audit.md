@@ -84,6 +84,15 @@ Look especially for:
 
 Remove details introduced only to make the prose more vivid or specific.
 
+Did the draft invent a memory, feeling, surprise,
+hesitation, discovery or change of mind for the writer?
+
+Check reactions against the writer's own account.
+
+Preserve genuine reflections and remove unsupported
+additions without substituting a claim about what
+readers should feel.
+
 Do not upgrade:
 
 > may

@@ -81,6 +81,11 @@ For each possible issue:
 - SL-043 Unnecessary formatting
 - SL-044 Fake casualness
 - SL-045 Pattern substitution
+- SL-046 Manufactured contrarianism
+- SL-047 Artificial suspense and delayed disclosure
+- SL-048 Performative agreement and empty engagement
+- SL-049 Manufactured understatement
+- SL-050 Self-grading language
 
 ---
 
@@ -1124,17 +1129,32 @@ Examples:
 - we found...
 - I noticed...
 
+Also flag invented emotional reactions, memories, surprise, and changes of opinion when the source does not establish that the writer had them.
+
+Examples:
+
+- I was surprised to find...
+- I used to think X. Now I think Y.
+- that moment changed how I see...
+- I still remember when...
+- I felt a shift when...
+- something clicked for me
+
 This includes invented reactions such as "this stayed with me" or "I kept coming back to this" when the source does not establish that the writer actually had that reaction.
 
 ### Decision test
 
 Identify whose experience is being described.
 
-Do not fabricate a speaker.
+Ask whether the memory, feeling, surprise, or change of mind appears in the writer's own account.
+
+Do not fabricate a speaker or an inner life for the speaker.
 
 ### Do not flag
 
 Preserve first-person statements supplied by the user or explicitly written on behalf of a known speaker when supported by their material.
+
+Preserve genuine emotional reactions, memories, and opinion changes when the writer supplied them.
 
 ### Avoid
 
@@ -1143,6 +1163,14 @@ Preserve first-person statements supplied by the user or explicitly written on b
 ### Prefer
 
 > The supplied case study reports a 48% reduction in review time.
+
+### Avoid
+
+> I used to dismiss retry loops. Then one failed tool call changed how I think about them.
+
+### Prefer
+
+> A failed tool call can change what the model sees on the next turn.
 
 ---
 
@@ -1334,6 +1362,11 @@ Watch for manufactured personal-reflection framing such as:
 - "I found myself thinking about..."
 - "What struck me was..."
 - "I couldn't stop thinking about..."
+- "This stuck with me."
+- "I've been sitting with this."
+- "That gave me pause."
+- "Then it clicked."
+- "I couldn't shake the feeling."
 
 These phrases can manufacture a personal reaction instead of explaining what is notable about the material.
 
@@ -1636,15 +1669,28 @@ Examples:
 - excessive contractions
 - conversational filler inserted into formal prose
 
+Also flag staged candor and forced familiarity that perform intimacy without adding substance:
+
+- "And honestly?"
+- "I'll admit it,"
+- "Maybe it's just me,"
+- "I don't know who needs to hear this"
+- "Can we talk about..."
+- "Real talk:"
+
 ### Decision test
 
 Ask whether the speaker would naturally use the expression in this context.
 
 Natural writing does not require deliberate imperfection.
 
+Ask whether the candor phrase introduces a real concession or merely stages closeness before an ordinary claim.
+
 ### Do not flag
 
 Keep casual language when it matches the user, genre, audience, or supplied reference samples.
+
+Keep frank phrasing when the writer is making a genuine admission supported by their material.
 
 ### Avoid
 
@@ -1653,6 +1699,14 @@ Keep casual language when it matches the user, genre, audience, or supplied refe
 ### Prefer
 
 > The current workflow has several overlapping approval steps.
+
+### Avoid
+
+> And honestly? Maybe it's just me, but the retry loop is the real problem.
+
+### Prefer
+
+> The retry loop is the problem.
 
 ---
 
@@ -1695,6 +1749,226 @@ Weak revision:
 ### Prefer
 
 > The approval setting lets administrators decide who can publish a response.
+
+---
+
+## SL-046 Manufactured contrarianism
+
+### Detect
+
+Flag claims that present an ordinary observation as forbidden, suppressed, or brave to say when the source does not establish real disagreement or social cost.
+
+Common forms:
+
+- Nobody wants to admit this.
+- Here's the uncomfortable truth.
+- What no one is talking about...
+- The part people won't say out loud...
+- Controversial take:
+- Unpopular opinion:
+
+### Decision test
+
+Ask whether the source identifies a real contested claim, institutional silence, or documented disagreement.
+
+If the sentence mainly borrows the posture of dissent, state the claim directly.
+
+### Do not flag
+
+Keep contrarian framing when the writer is responding to a named consensus, documented orthodoxy, or a specific opposing view.
+
+### Avoid
+
+> Nobody wants to admit this. Here's the uncomfortable truth: failed tool calls change the next generation.
+
+### Prefer
+
+> Failed tool calls change the next generation.
+
+---
+
+## SL-047 Artificial suspense and delayed disclosure
+
+### Detect
+
+Flag phrases that postpone the point in order to manufacture intrigue.
+
+Common forms:
+
+- Here's where it gets interesting.
+- But there's a catch.
+- And then something unexpected happened.
+- The surprising part is...
+- Wait for it.
+- Here's the twist.
+
+### Decision test
+
+Ask whether the delay helps the reader follow a real sequence of discovery supported by the source.
+
+If the next sentence already contains the useful information, remove the setup and state that information directly.
+
+### Do not flag
+
+Keep narrative delay when recounting an actual sequence of events, a genuine plot turn, or a technical dependency that must be introduced in order.
+
+### Avoid
+
+> Here's where it gets interesting. But there's a catch: the failed action re-enters the context.
+
+### Prefer
+
+> The failed action re-enters the context.
+
+---
+
+## SL-048 Performative agreement and empty engagement
+
+### Detect
+
+Flag agreement, praise, or engagement language that adds no substance beyond signaling alignment.
+
+Common forms:
+
+- This resonates deeply.
+- Couldn't agree more.
+- So true.
+- This.
+- 100%.
+- Needed this today.
+- Well said.
+
+Also flag comments that only restate the original post in softer language without adding a fact, distinction, question, or experience.
+
+### Decision test
+
+Ask what the reader learns after the agreement phrase that they did not already know from the source post or prior sentence.
+
+If the answer is nothing, delete it or replace it with a concrete point.
+
+### Do not flag
+
+Keep agreement when it introduces a specific shared experience, a useful qualification, a counterexample, or a clear next action.
+
+### Avoid
+
+> This resonates deeply. Couldn't agree more.
+
+### Prefer
+
+> The failed tool call also changes which recovery options look available on the next turn.
+
+---
+
+## SL-049 Manufactured understatement
+
+### Detect
+
+Flag phrasing that makes an ordinary claim sound quietly momentous by implying secrecy, soft power, or unnoticed importance.
+
+Common forms:
+
+- quietly reshaping...
+- under the radar...
+- almost nobody noticed...
+- the quiet revolution in...
+- without much fanfare...
+- the overlooked shift that...
+
+### Decision test
+
+Ask whether the source establishes that the change was unnoticed, understated, or deliberately low-profile.
+
+If not, describe the change at its actual scale without the understatement costume.
+
+### Do not flag
+
+Keep understatement when the source documents limited attention, soft rollout, or a change that genuinely escaped notice.
+
+### Avoid
+
+> Retry loops are quietly reshaping agent behavior under the radar. Almost nobody noticed.
+
+### Prefer
+
+> Retry loops change agent behavior when failed actions remain in context.
+
+---
+
+## SL-050 Self-grading language
+
+### Detect
+
+Flag writing that evaluates the quality, honesty,
+precision, originality, or usefulness of its own
+explanation without establishing that evaluation.
+
+Watch for:
+
+- the honest answer is
+- the more nuanced answer is
+- the cleanest way to explain this is
+- the intellectually honest position is
+- a more useful framing is
+- the most accurate way to put it is
+- the distinction is subtle but important
+- the answer is surprisingly straightforward
+- a better way to think about this is
+- the genuinely interesting part is
+- the more precise formulation is
+- the fairest interpretation is
+
+Detect equivalent constructions regardless of wording.
+
+### Decision test
+
+Does the description of the explanation contribute
+information that the explanation itself cannot convey?
+
+Has the writer established why one interpretation
+is more accurate, useful, or precise?
+
+Would removing the evaluation change the factual
+meaning, scope, or necessary qualification?
+
+If the evaluation adds no information, remove it
+and present the reasoning directly.
+
+### Do not flag
+
+Preserve comparisons between competing explanations
+when the material establishes the basis for comparison.
+
+Preserve corrections that improve factual precision.
+
+Preserve explicit evaluations when the user requests
+criticism, ranking, or comparative analysis.
+
+### Avoid
+
+> The more nuanced and intellectually honest answer
+> is that agent behavior depends on the context
+> assembled by the harness during execution.
+
+### Prefer
+
+> Agent behavior depends on the context the harness
+> assembles during execution.
+
+### Avoid
+
+> The cleanest way to think about this is that
+> every tool response changes the model's context.
+
+### Prefer
+
+> Every tool response changes the model's context.
+
+### Pattern substitution
+
+Do not replace self-grading language with another
+importance marker, manufactured contrast, or
+declaration of significance.
 
 ---
 

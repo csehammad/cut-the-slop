@@ -108,7 +108,7 @@ can make the same Skill available to both Claude Code and Cursor.
 
 Cut the Slop reviews writing at the sentence, paragraph, section, and document level.
 
-The current taxonomy contains **45 pattern rules** covering recurring structural and stylistic problems found in generated prose.
+The current taxonomy contains **49 pattern rules** covering recurring structural and stylistic problems found in generated prose.
 
 Examples include:
 
@@ -158,6 +158,11 @@ Examples include:
 - em-dash dependence (`the state changed—and that changed everything`)
 - unnecessary formatting (constant bolding, decorative headings, excessive lists)
 - fake casualness (`Yep, totally`, `super quick`, `here's the thing`)
+- staged candor and forced familiarity (`And honestly?`, `Maybe it's just me`, `I don't know who needs to hear this`)
+- manufactured contrarianism (`Nobody wants to admit this.`, `Here's the uncomfortable truth.`)
+- artificial suspense and delayed disclosure (`Here's where it gets interesting.`, `But there's a catch.`)
+- performative agreement and empty engagement (`This resonates deeply.`, `Couldn't agree more.`)
+- manufactured understatement (`quietly reshaping`, `under the radar`, `almost nobody noticed`)
 - pattern substitution (removing a triad and replacing it with `not X but Y`, or removing formal filler and replacing it with forced slang)
 
 These are diagnostic patterns, not banned constructions.
@@ -278,7 +283,7 @@ Cut the Slop includes guidance for:
 - analysis
 - articles and essays
 - case studies
-- social posts
+- social posts and comments
 - executive writing
 
 Documentation may need exact terminology repeated several times.
@@ -459,6 +464,10 @@ SL-036  Reflective framing
 SL-038  Quotable/mic-drop ending
 SL-042  Em-dash dependence
 SL-045  Pattern substitution
+SL-046  Manufactured contrarianism
+SL-047  Artificial suspense and delayed disclosure
+SL-048  Performative agreement and empty engagement
+SL-049  Manufactured understatement
 ```
 
 ## Example prompts

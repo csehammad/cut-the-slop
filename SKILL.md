@@ -267,6 +267,10 @@ Continuously watch for:
 - generic conclusions
 - quotable closing lines
 - unsupported absolutes
+- invented personal reactions, staged candor and forced familiarity
+- manufactured contrarianism and understatement
+- artificial suspense and delayed disclosure
+- performative agreement and empty engagement
 - repeated sentence cadence
 - repeated paragraph architecture
 - repeated section architecture

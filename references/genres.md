@@ -16,7 +16,7 @@ The rules in `patterns.md` still apply. This file determines how those rules sho
 - [Analysis and explanatory writing](#analysis-and-explanatory-writing)
 - [Articles and essays](#articles-and-essays)
 - [Case studies](#case-studies)
-- [Social posts](#social-posts)
+- [Social posts and comments](#social-posts-and-comments)
 - [Executive writing](#executive-writing)
 - [Using human writing samples](#using-human-writing-samples)
 - [Preserving intentional style](#preserving-intentional-style)
@@ -315,7 +315,7 @@ A case study does not need a triumphant closing line.
 
 ---
 
-## Social posts
+## Social posts and comments
 
 Match the platform and the supplied voice.
 
@@ -336,6 +336,26 @@ Avoid manufactured engagement prompts such as:
 > What do you think?
 
 unless the user wants them.
+
+Avoid manufactured reactions that invent surprise, hesitation, discovery, or emotional weight the writer did not supply.
+
+Avoid generic agreement and empty engagement such as:
+
+> This resonates deeply.
+
+> Couldn't agree more.
+
+> So true.
+
+> Needed this.
+
+A comment should add a fact, distinction, question, experience, or useful qualification. Do not post a soft paraphrase of the original that mainly signals alignment.
+
+Avoid engagement bait that withholds the point or dresses an ordinary claim as forbidden knowledge:
+
+> Nobody wants to admit this.
+
+> Here's where it gets interesting.
 
 Hashtags, emoji, slang, and internet shorthand should come from the requested voice or platform convention rather than being added automatically.
 
